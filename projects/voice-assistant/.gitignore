@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+desk_config.json
+.env
