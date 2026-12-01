@@ -1,0 +1,142 @@
+[
+  {
+    "key": "ready",
+    "text": "桌面站已启动。左右切换页面，中键播报，长按中键切换声音。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_083f5a209e35.mp3",
+    "bytes": 25485,
+    "sha256": "083f5a209e35f55b2b2415404c4699a4512f71816139190037e1dd3a31841f87",
+    "duration_s": 6.312
+  },
+  {
+    "key": "environment",
+    "text": "环境监测正在运行。温湿度、光照和姿态数据，请看屏幕。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_4b4236ed106c.mp3",
+    "bytes": 24621,
+    "sha256": "4b4236ed106ce31118d6a9708883bb3f9f937cc2c14c5418d8d054e1b5f9006d",
+    "duration_s": 6.096
+  },
+  {
+    "key": "gps_search",
+    "text": "卫星定位中。请把定位天线放到室外无遮挡的位置，并保持静止。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_84ca4e482cec.mp3",
+    "bytes": 24813,
+    "sha256": "84ca4e482cec206d664de7537bdcc46c47d472c85742a468c49b5cb538dbfb37",
+    "duration_s": 6.144
+  },
+  {
+    "key": "gps_fixed",
+    "text": "卫星定位成功。本地时钟和日照计划已经更新。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_af2c7bd0c939.mp3",
+    "bytes": 19437,
+    "sha256": "af2c7bd0c939cb208e53b7981afd2e26fae88e7cdca63ada4d00942f06d023f9",
+    "duration_s": 4.8
+  },
+  {
+    "key": "gps_lost",
+    "text": "卫星信号暂时丢失。当前没有有效位置。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_cf7238e0e2bc.mp3",
+    "bytes": 17325,
+    "sha256": "cf7238e0e2bcb5724d3156607da621bb374471e4c25ab4c1bb72b6acada3246e",
+    "duration_s": 4.272
+  },
+  {
+    "key": "daylight",
+    "text": "当前在日出与日落之间。屏幕上的日照时间根据卫星位置计算。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_512ef5c21786.mp3",
+    "bytes": 24045,
+    "sha256": "512ef5c2178654131b05d1d3a0fd5632c1f93b8b3678e42443ed3f305dd303d4",
+    "duration_s": 5.952
+  },
+  {
+    "key": "night",
+    "text": "当地太阳已经落下，或尚未升起。日照页面可以查看下一次日出。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_90da79a58175.mp3",
+    "bytes": 25581,
+    "sha256": "90da79a5817519a6956e8ae1268a1d69c25b7d138aeab100c9051c695e85f3eb",
+    "duration_s": 6.336
+  },
+  {
+    "key": "anchor_saved",
+    "text": "已经记住本次出发点。屏幕将显示直线距离和朝北参考的回程方位。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_170b7c65cbb8.mp3",
+    "bytes": 26733,
+    "sha256": "170b7c65cbb83c8a99a86028adac3a87b637e16a820518576870156fbb7d0fcd",
+    "duration_s": 6.624
+  },
+  {
+    "key": "anchor_missing",
+    "text": "尚未记住出发点。定位稳定后，在出行页按上键记录。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_7693a3cf3fe5.mp3",
+    "bytes": 21645,
+    "sha256": "7693a3cf3fe5b52fb3741c9a00caa159208099ee899c11523be8e2524b14aced",
+    "duration_s": 5.352
+  },
+  {
+    "key": "fence_outside",
+    "text": "已离开本次出发点的提醒范围。请查看屏幕上的距离。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_1320d9ecbab0.mp3",
+    "bytes": 20397,
+    "sha256": "1320d9ecbab0b4d8c10647d9aecca1c0071bb865ee6e9014557887750572a037",
+    "duration_s": 5.04
+  },
+  {
+    "key": "fence_inside",
+    "text": "当前位置在本次出发点附近。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_502f27958a34.mp3",
+    "bytes": 12525,
+    "sha256": "502f27958a345f0401cdeee926d1305f0c3462fc180f608a818785a599f4ea03",
+    "duration_s": 3.072
+  },
+  {
+    "key": "quality_low",
+    "text": "定位质量暂时不足。请等待卫星数增加，再记录出发点。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_984a557b0a5c.mp3",
+    "bytes": 22509,
+    "sha256": "984a557b0a5ccedb92211374d896f5b28510127179bb612bcdf0723d5134ba25",
+    "duration_s": 5.568
+  },
+  {
+    "key": "sound_on",
+    "text": "中文状态播报已开启。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_766293526f8e.mp3",
+    "bytes": 9837,
+    "sha256": "766293526f8e9ebf8ae24ad52a314b0c4f93a3729d5309f3a57c29e5254269c9",
+    "duration_s": 2.4
+  },
+  {
+    "key": "settings",
+    "text": "设置页面。上下选择，中键调整。左右切换页面。",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+10%",
+    "file": "ds_f685be4c3bfa.mp3",
+    "bytes": 23373,
+    "sha256": "f685be4c3bfa42c71ca563784f8aa5f4bc4129c08787b9cde481e62b69a8f8c6",
+    "duration_s": 5.784
+  }
+]

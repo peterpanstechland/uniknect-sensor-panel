@@ -2,6 +2,16 @@
 
 适用组合为 NUCLEO-F413ZH、QADP-EC200UCNAA-Arduino 扩展板和 1.8 英寸 TFT Shield。三层通过 Arduino 排针叠接；改用 STM32 C 固件后，走线与 MicroPython 版相同。在 CubeMX 中选 NUCLEO-F413ZH，先启用项目使用的外设，再给相应器件接入驱动。[STM32CubeF4（HAL、LL、CMSIS 和示例）](https://github.com/STMicroelectronics/STM32CubeF4)
 
+## 三层板与 SIM 选择
+
+- NUCLEO-F413ZH 是主控和 ST-LINK 调试底板；本次识别到 1.5 MB Flash、320 KB SRAM。
+- 中层扩展板提供 EC200U Cat.1、温湿度、三轴加速度、光敏、模拟 MIC/扬声器、天线和 USB/串口接口。
+- 顶层 TFT Shield 提供 128×160 彩屏与五向 ADC 按键。
+- S501 的 ESIM 位置选择板载贴片物联网卡，USIM 位置选择 Nano SIM 卡座。断电切换后重新上电识别；套餐、激活与远程配置能力以随板卡资料为准，不将卡片标识或账号配置放进公开日志。
+- J101 是 LTE 天线，J102 是 GNSS，J103 是 Wi-Fi Scan；Wi-Fi Scan 不作为本项目的数据联网链路。
+
+当前桌面站 2.0 的接线、中文页面与播报流程见 [项目说明](../../projects/desktop-station/README.md)。
+
 | 器件 | 实际信号路径 | C 端需要什么 | 首次验证 |
 | --- | --- | --- | --- |
 | EC200U 4G 模组 | USART6：PG14/D1 是 STM32 TX → 模组 RX，PG9/D0 是 STM32 RX ← 模组 TX。J308 短接 1–3 和 2–4。 | UART 收发、AT 命令应答和主动上报解析。保留模组标准 AT 固件即可。 | 模组上电后发送 `AT\r`，等到 `OK`；再发 `AT+CGMR\r` 读固件版本。 |

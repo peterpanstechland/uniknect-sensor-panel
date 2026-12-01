@@ -8,13 +8,29 @@ from lis2dh12 import LIS2DH12
 from st7735 import LCD
 
 
-def main():
+def _sensor(driver, i2c, address, addresses):
+    if address not in addresses:
+        return None
+    try:
+        return driver(i2c)
+    except OSError as err:
+        print("Sensor init failed at", hex(address), err)
+        return None
+
+
+def main(gps=None):
+    if gps is not None:
+        from gnss import ATError, panel_rows, ticks_ms, ticks_diff
+        gps_result = {"state": "searching"}
+        last_poll = None
+        page_started = ticks_ms()
+        gps_page = False
     # S502 拨到 ARDU，温湿度和三轴传感器才接到 STM32 的 I2C1。
     i2c = I2C(1, freq=400000)
     addresses = i2c.scan()
     print("I2C1:", [hex(addr) for addr in addresses])
-    climate = AHT20(i2c) if 0x38 in addresses else None
-    motion = LIS2DH12(i2c) if 0x19 in addresses else None
+    climate = _sensor(AHT20, i2c, 0x38, addresses)
+    motion = _sensor(LIS2DH12, i2c, 0x19, addresses)
     if climate is None or motion is None:
         print("Expected 0x38 and 0x19. Check QADP power and S502 (ARDU).")
 
@@ -47,8 +63,24 @@ def main():
                 print("LIS2DH12:", err)
 
         print(" | ".join(rows))
+        if gps is not None:
+            now = ticks_ms()
+            if last_poll is None or ticks_diff(now, last_poll) >= 2000:
+                try:
+                    gps_result = gps.poll()
+                except (ATError, OSError, ValueError) as err:
+                    gps_result = {"state": "error"}
+                    print("GPS:", err)
+                last_poll = ticks_ms()
+                print("GPS:", gps_result)
+            if ticks_diff(now, page_started) >= 5000:
+                gps_page = not gps_page
+                page_started = now
+            if gps_page:
+                rows = panel_rows(gps_result)
         lcd.fill_screen(lcd.BLACK)
-        for index, row in enumerate(rows):
+        # Rotation 3 is 160x128: at most seven 16-pixel text rows fit.
+        for index, row in enumerate(rows[:7]):
             lcd.show_string(0, 2 + 18 * index, row, lcd.WHITE, lcd.BLACK, 16)
         lcd.flush()
         time.sleep(1)

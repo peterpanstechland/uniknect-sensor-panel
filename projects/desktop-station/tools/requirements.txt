@@ -1,0 +1,6 @@
+pyserial==3.5
+pyocd==0.46.1
+pyelftools==0.33
+edge-tts==7.4.2
+pillow==13.0.0
+qrcode==8.2

@@ -1,0 +1,12 @@
+{
+  "name": "UniKnect Desktop Station 2.0",
+  "date": "2026-12-02",
+  "target": "NUCLEO-F413ZH + EC200UCNAA + TFT Shield",
+  "mode": "SRAM only; reset returns original Flash program",
+  "file": "desktop-station-2.0-sram.elf",
+  "bytes": 152452,
+  "sha256": "52bd4095cc2829e7aa60b365b496f9370351f407f7158d0d7cc376449922057c",
+  "tested_debug_elf_sha256": "d523d238f405d877e32ca38489772954e4ff0cf7835932f63d1e528ab5e11227",
+  "loadable_segments_identical_to_tested_image": true,
+  "private_data_included": false
+}
