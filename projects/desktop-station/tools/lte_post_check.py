@@ -29,11 +29,26 @@ def main():
         files = Files(port)
 
         def config(name):
-            line = files.command('AT+QHTTPCFG="%s"' % name, b"+QHTTPCFG:").decode()
-            fields = next(csv.reader([line.split(":", 1)[1].strip()], skipinitialspace=True))
-            if fields[0] != name:
-                raise RuntimeError("Unexpected HTTP configuration response")
-            return fields[1:]
+            files.send('AT+QHTTPCFG="%s"' % name)
+            values = []
+            received = False
+            deadline = time.monotonic()+5
+            while time.monotonic()<deadline:
+                line = port.readline().decode("utf-8", errors="strict").strip()
+                if line == "OK":
+                    # Empty custom-header lists are reported as just OK.
+                    if not received and name != "header":
+                        raise RuntimeError("Missing HTTP configuration response")
+                    return values
+                if line.startswith("+QHTTPCFG:"):
+                    fields = next(csv.reader([line.split(":", 1)[1].strip()], skipinitialspace=True))
+                    if fields[0] != name:
+                        raise RuntimeError("Unexpected HTTP configuration response")
+                    received = True
+                    values.extend(fields[1:])
+                elif line == "ERROR" or line.startswith("+CME ERROR:"):
+                    raise RuntimeError("HTTP configuration query failed")
+            raise TimeoutError("HTTP configuration query timed out")
 
         # Never echo an existing authenticated profile to an unrelated server.
         if any(value.strip() not in ("", ":") for value in config("auth")):
